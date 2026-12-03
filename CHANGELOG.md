@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.4.2](https://github.com/RockefellerArchiveCenter/argo/compare/argo-v4.4.1...argo-v4.4.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* dependencies and reading room timing update ([6dc73a4](https://github.com/RockefellerArchiveCenter/argo/commit/6dc73a4e09f4fdf31a56976b703c867fc8e96dd8))
+* **deps:** Scheduled dependency updates ([81775e1](https://github.com/RockefellerArchiveCenter/argo/commit/81775e10fe8820b17a0078b6c371dd45aae01103))
+* **deps:** Scheduled dependency updates ([4fe49e2](https://github.com/RockefellerArchiveCenter/argo/commit/4fe49e22677b9377be02cd50e728123599abfd02))
+* update reading room timings ([16f2276](https://github.com/RockefellerArchiveCenter/argo/commit/16f227625f9f679c7df72646ab6bf79c9a4350c9))
+
 ## [4.4.1](https://github.com/RockefellerArchiveCenter/argo/compare/argo-v4.4.0...argo-v4.4.1) (2026-11-16)
 
 
