@@ -1,4 +1,6 @@
 import re
+from contextlib import closing
+from itertools import islice
 
 from django.http import Http404
 from django_elasticsearch_dsl_drf.constants import (LOOKUP_FILTER_PREFIX,
@@ -148,6 +150,7 @@ SEARCH_BACKENDS = FILTER_BACKENDS + [NestedFilteringFilterBackend, SuggesterFilt
 
 
 class ChildrenPaginator(LimitOffsetPagination):
+    max_result_window = 10000  # Elasticsearch's default limit for from + size.
 
     def paginate_queryset(self, queryset, request):
         """Custom method to paginate lists of children."""
@@ -155,9 +158,15 @@ class ChildrenPaginator(LimitOffsetPagination):
         self.limit = int(self.request.GET["limit"]) if self.request.GET.get("limit") else settings.REST_FRAMEWORK["PAGE_SIZE"]
         self.offset = int(self.request.GET["offset"]) if self.request.GET.get("offset") else 0
         self.count = queryset.count()
-        if self.count == 0 or self.offset > self.count:
+        stop = min(self.offset + self.limit, self.count)
+        if self.offset >= stop:
             return []
-        return list(queryset[self.offset:self.offset + self.limit])
+        if stop <= self.max_result_window:
+            return list(queryset[self.offset:stop])
+
+        # Keep the position sort and release the scroll when the page is full.
+        with closing(queryset.params(preserve_order=True).scan()) as hits:
+            return list(islice(hits, self.offset, stop))
 
 
 def text_from_notes(notes, note_type):
